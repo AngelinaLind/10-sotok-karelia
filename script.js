@@ -23,7 +23,7 @@
     return '<article class="property-card"><div class="property-media">' + media +
       '<span class="property-tag">' + escape(item.typeLabel) + '</span><span class="media-note">' + escape(item.imageNote) + '</span></div>' +
       '<div class="property-body"><p class="property-location">' + icon('pin') + escape(item.location) + '</p>' +
-      '<h3>' + escape(item.title) + '</h3><div class="property-meta"><span>' + escape(item.area) + '</span><span>Аренда</span></div>' +
+      '<h3><a href="uchastok-' + escape(item.id) + '.html">' + escape(item.title) + '</a></h3><div class="property-meta"><span>' + escape(item.area) + '</span><span>Аренда</span></div>' +
       '<div class="property-bottom"><span>' + escape(item.price || 'Цена по запросу') + '</span><button type="button" class="card-button" data-id="' + escape(item.id) + '" aria-label="Подробнее: ' + escape(item.title + ', ' + (item.cad || item.area)) + '">' + icon('arrow') + '</button></div></div></article>';
   }
   function render() {

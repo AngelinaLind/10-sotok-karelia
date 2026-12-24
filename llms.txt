@@ -1,0 +1,20 @@
+# 10 соток
+
+Агентство земельной недвижимости в Карелии. Каталог участков, продажа, передача прав аренды и сопровождение земельных торгов.
+
+## Сайт
+- [Главная](https://angelinalind.github.io/10-sotok-karelia/)
+- [Услуги](https://angelinalind.github.io/10-sotok-karelia/index.html#services)
+
+## Участки
+- [Участок в Косалме, Косалма, Прионежский район](https://angelinalind.github.io/10-sotok-karelia/uchastok-kosalma.html)
+- [Два участка в Мунозере, Мунозеро, Кондопожский район](https://angelinalind.github.io/10-sotok-karelia/uchastok-munozero.html)
+- [Участки в Кондопоге, Кондопога, Карелия](https://angelinalind.github.io/10-sotok-karelia/uchastok-kondopoga.html)
+- [Участок в Ряймяля, Ряймяля, Питкярантский округ](https://angelinalind.github.io/10-sotok-karelia/uchastok-ryaymyalya.html)
+- [Участок в Сыссойле, Сыссойла, Карелия](https://angelinalind.github.io/10-sotok-karelia/uchastok-syssoyla.html)
+- [Земля в Святозере, Святозеро, Карелия](https://angelinalind.github.io/10-sotok-karelia/uchastok-svyato-686.html)
+- [Земля в Святозере, Святозеро, Карелия](https://angelinalind.github.io/10-sotok-karelia/uchastok-svyato-627.html)
+- [Земля в Святозере, Святозеро, Карелия](https://angelinalind.github.io/10-sotok-karelia/uchastok-svyato-170.html)
+
+## Блог
+- [Земельные заметки](https://angelinalind.github.io/10-sotok-karelia/blog/index.html)

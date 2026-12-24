@@ -26,6 +26,15 @@ h3 {font-size:22px; line-height:1.25; font-weight:700}
 .header-inner {min-height:80px;display:flex;align-items:center;gap:16px}
 .wordmark {font:800 30px/1 var(--heading);letter-spacing:-.065em;color:var(--forest);white-space:nowrap}
 .wordmark span {font-weight:700}
+.wordmark {display:inline-flex;align-items:center;flex:none}
+.wordmark img {display:block;width:80px;height:80px;object-fit:contain}
+.site-footer .wordmark img {width:64px;height:64px}
+.listing-gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0 36px}
+.listing-gallery img {display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
+.listing-gallery img:only-child {max-height:420px;aspect-ratio:auto;object-fit:contain;background:var(--ivory)}
+.property-body h3 a:hover {text-decoration:underline;text-underline-offset:3px}
+#faq .service-details {max-width:760px;margin-top:12px}
+@media(max-width:600px){.wordmark img{width:64px;height:64px}}
 .header-divider {height:34px;width:1px;background:var(--stone)}
 .header-caption {font:500 12px/1.35 var(--body);color:var(--muted)}
 .site-nav {display:flex;align-items:center;gap:24px;margin-left:auto}

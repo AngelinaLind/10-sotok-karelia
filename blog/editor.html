@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор блога — 10 соток</title>
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="posts.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="wordmark" href="../index.html">10 <span>соток</span></a>
+    <nav class="blog-nav" aria-label="Навигация"><a href="../index.html">Главная</a><a href="index.html">Блог</a></nav>
+  </div></header>
+  <main class="editor-wrap">
+    <a class="article-back" href="index.html">← В блог</a>
+    <h1>Редактор блога</h1>
+    <p class="editor-intro">Напишите статью и сохраните её в папку блога сайта. Черновик хранится в этом браузере.</p>
+    <div class="editor-layout">
+      <form id="editor-form" class="editor-form">
+        <label for="existing-post">Статья</label>
+        <select id="existing-post"><option value="">Новая статья</option></select>
+        <label for="post-title">Заголовок</label>
+        <input id="post-title" required maxlength="160" placeholder="Например, как выбрать участок">
+        <div class="editor-fields">
+          <div><label for="post-category">Тема</label>
+            <select id="post-category"><option>Выбор участка</option><option>Торги</option><option>Аренда</option><option>Документы</option><option>Новости</option></select>
+          </div>
+          <div><label for="post-date">Дата</label><input id="post-date" type="date" required></div>
+        </div>
+        <label for="post-body">Текст статьи</label>
+        <textarea id="post-body" rows="16" required placeholder="Пишите текст здесь"></textarea>
+        <small>Пустая строка разделяет абзацы. Для подзаголовка начните строку с ##, для списка с дефиса.</small>
+        <div class="blog-actions">
+          <button class="btn btn-primary" type="submit">Сохранить в папку блога</button>
+          <button class="btn btn-secondary" type="button" id="save-draft">Сохранить черновик</button>
+        </div>
+        <details class="export-options"><summary>Если доступ к папке недоступен</summary>
+          <p>Скачайте статью и список публикаций. Поместите оба файла в папку blog сайта, сохранив предыдущую версию posts.js.</p>
+          <div class="blog-actions"><button class="btn btn-secondary" type="button" id="download-article">Скачать статью</button><button class="btn btn-secondary" type="button" id="download-index">Скачать posts.js</button></div>
+        </details>
+        <p id="editor-status" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="editor-preview"><div class="eyebrow">Предпросмотр</div><div class="article-meta" id="preview-meta"></div><h2 id="preview-title">Заголовок статьи</h2><div class="article-body" id="preview-body"></div></aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -43,8 +43,9 @@
   function articleHTML(p) {
     return '<!doctype html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<title>' + escape(p.title) + ' — 10 соток</title><meta name="description" content="' + escape(p.body.slice(0,155)) + '">' +
+      '<link rel="canonical" href="' + escape(new URL(p.id + '.html', location.href).href) + '"><link rel="icon" type="image/png" href="../assets/brand/10-sotok-icon.png">' +
       '<link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../styles.css"></head><body>' +
-      '<header class="site-header"><div class="wrap header-inner"><a class="wordmark" href="../index.html">10 <span>соток</span></a><nav class="blog-nav" aria-label="Навигация"><a href="../index.html">Главная</a><a href="index.html">Блог</a><a href="../index.html#contacts">Контакты</a></nav></div></header>' +
+      '<header class="site-header"><div class="wrap header-inner"><a class="wordmark" href="../index.html" aria-label="10 соток, главная"><img src="../assets/brand/10-sotok-logo.jpg" alt="10 соток" width="80" height="80"></a><nav class="blog-nav" aria-label="Навигация"><a href="../index.html">Главная</a><a href="index.html">Блог</a><a href="../index.html#contacts">Контакты</a></nav></div></header>' +
       '<main class="article"><a class="article-back" href="index.html">← Все статьи</a><p class="article-meta">' + escape(p.category + ' · ' + formatDate(p.date)) + '</p>' +
       '<h1>' + escape(p.title) + '</h1><div class="article-body">' + bodyHTML(p.body) + '</div>' +
       '<div class="article-cta"><a class="btn btn-primary" href="../index.html#contacts">Связаться с агентством</a></div></main></body></html>';

@@ -55,6 +55,18 @@ h3 {font-size:22px; line-height:1.25; font-weight:700}
 .btn-primary:hover {background:var(--pine)}
 .btn-secondary {color:var(--forest);background:var(--white)}
 .btn-secondary:hover {background:var(--stone)}
+.btn-map {color:white;background:var(--forest);border:2px solid var(--forest)}
+.btn-map:hover {background:var(--pine);border-color:var(--pine)}
+.listing-gallery figure {min-width:0}
+.listing-price {font:700 26px/1.3 var(--heading);color:var(--forest);margin:12px 0}
+.listing-gallery figcaption {font-size:14px;color:var(--muted);padding:4px 0}
+.listing-gallery figure img {display:block}
+.listing-gallery figure:only-child img {max-height:420px;aspect-ratio:auto;object-fit:contain}
+.listing-lots {padding-left:22px;columns:2;column-gap:28px}
+.listing-lots li {break-inside:avoid;padding:4px 0}
+.article-body a {color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+.article-cta .btn {margin:4px}
+@media(max-width:600px){.listing-lots{columns:1}}
 .hero-photo {height:clamp(340px,33vw,440px);position:relative;overflow:hidden;border-radius:var(--radius);background:var(--stone)}
 .hero-photo img,.property-media img {display:block;width:100%;height:100%;object-fit:cover}
 .hero-photo img {object-position:center 55%}
@@ -100,7 +112,9 @@ h3 {font-size:22px; line-height:1.25; font-weight:700}
 .property-meta {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .property-meta span {background:var(--ivory);color:var(--forest);padding:4px 10px;border-radius:6px;font-size:14px}
 .property-bottom {margin-top:auto;border-top:1px solid var(--stone);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 18px/1.3 var(--heading);color:var(--forest)}
-.card-button,.dialog-close {width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--stone);border-radius:var(--control);background:white;color:var(--forest)}
+.card-button,.dialog-close {min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--stone);border-radius:var(--control);background:white;color:var(--forest)}
+.card-button {display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;font:600 14px/1.3 var(--heading);flex:none}
+.property-bottom {flex-wrap:wrap}
 .card-button:hover,.dialog-close:hover {background:var(--ivory);border-color:var(--forest)}
 .catalog-note {margin-top:24px;max-width:800px;font-size:14px;color:var(--muted)}
 .no-results {grid-column:1/-1;padding:32px;background:white;border:1px solid var(--stone);border-radius:var(--radius)}

@@ -1,6 +1,6 @@
 # 10 соток
 
-Агентство земельной недвижимости в Карелии. Каталог участков, продажа, передача прав аренды и сопровождение земельных торгов.
+Агентство земельной недвижимости в Карелии.
 
 ## Сайт
 - [Главная](https://angelinalind.github.io/10-sotok-karelia/)
@@ -17,4 +17,6 @@
 - [Земля в Святозере, Святозеро, Карелия](https://angelinalind.github.io/10-sotok-karelia/uchastok-svyato-170.html)
 
 ## Блог
-- [Земельные заметки](https://angelinalind.github.io/10-sotok-karelia/blog/index.html)
+- [Что такое ВРИ земельного участка](https://angelinalind.github.io/10-sotok-karelia/blog/chto-takoe-vri.html)
+- [Как выкупить арендованную землю](https://angelinalind.github.io/10-sotok-karelia/blog/kak-vykupit-zemlyu.html)
+- [Что такое ЛПХ и можно ли построить дом](https://angelinalind.github.io/10-sotok-karelia/blog/chto-takoe-lph.html)

@@ -24,7 +24,7 @@
       '<span class="property-tag">' + escape(item.typeLabel) + '</span><span class="media-note">' + escape(item.imageNote) + '</span></div>' +
       '<div class="property-body"><p class="property-location">' + icon('pin') + escape(item.location) + '</p>' +
       '<h3><a href="uchastok-' + escape(item.id) + '.html">' + escape(item.title) + '</a></h3><div class="property-meta"><span>' + escape(item.area) + '</span><span>Аренда</span></div>' +
-      '<div class="property-bottom"><span>' + escape(item.price || 'Цена по запросу') + '</span><button type="button" class="card-button" data-id="' + escape(item.id) + '" aria-label="Подробнее: ' + escape(item.title + ', ' + (item.cad || item.area)) + '">' + icon('arrow') + '</button></div></div></article>';
+      '<div class="property-bottom"><span>' + escape(item.price || 'Цена по запросу') + '</span><button type="button" class="card-button" data-id="' + escape(item.id) + '" aria-label="Быстрый просмотр: ' + escape(item.title + ', ' + (item.cad || item.area)) + '">Просмотр ' + icon('arrow') + '</button></div></div></article>';
   }
   function render() {
     const query = normalize(search.value);
@@ -62,9 +62,9 @@
       lotSelect = '<label class="lot-label" for="lot-select">Выберите участок</label><select id="lot-select"><option value="">Все участки группы</option>' +
         item.lots.map((l,i) => '<option value="' + i + '"' + (selected === l ? ' selected' : '') + '>' + escape(l.name + ' · ' + l.area) + '</option>').join('') + '</select>';
     }
-    const media = item.image ? '<img class="dialog-image" src="' + escape(item.image) + '" alt="' + escape(item.imageAlt) + '">' : '';
+    const media = item.image ? '<img class="dialog-image" src="' + escape(item.image) + '" alt="' + escape(item.photoLabels?.[0] || item.imageAlt) + '">' : '';
     const gallery = item.photos ? '<div class="dialog-gallery" aria-label="Фотографии">' + item.photos.map((src,i) =>
-      '<button type="button" class="gallery-thumb" data-photo="' + i + '" aria-label="Фотография ' + (i+1) + '" aria-pressed="' + (i === 0) + '"><img src="' + escape(src) + '" alt="" loading="lazy"></button>'
+      '<button type="button" class="gallery-thumb" data-photo="' + i + '" aria-label="' + escape(item.photoLabels?.[i] || 'Фотография ' + (i+1)) + '" aria-pressed="' + (i === 0) + '"><img src="' + escape(src) + '" alt="" loading="lazy"></button>'
     ).join('') + '</div>' : '';
     const facts = (item.facts || []).map(([label,value]) => '<div><dt>' + escape(label) + '</dt><dd>' + escape(value) + '</dd></div>').join('');
     document.querySelector('#dialog-content').innerHTML = media + gallery +
@@ -76,11 +76,12 @@
       (lot.note ? '<p class="detail-note">' + escape(lot.note) + '</p>' : '') +
       '<div class="dialog-actions"><a class="btn btn-primary" href="tel:+79214666621">Позвонить в агентство</a>' +
       (item.listing ? '<a class="btn btn-secondary" href="' + escape(item.listing) + '" target="_blank" rel="noopener noreferrer">Авито ' + icon('up') + '</a>' : '') +
-      (item.map ? '<a class="btn btn-secondary" href="' + escape(item.map) + '" target="_blank" rel="noopener noreferrer">На карте ' + icon('up') + '</a>' : '') + '</div>' +
+      (item.map ? '<a class="btn btn-map" href="' + escape(item.map) + '" target="_blank" rel="noopener noreferrer">' + icon('pin') + ' На карте ' + icon('up') + '</a>' : '') + '</div>' +
+      '<a class="inline-link" href="uchastok-' + escape(item.id) + '.html">Полная карточка ' + icon('arrow') + '</a>' +
       '<p class="dialog-disclaimer">Статус и условия переуступки уточняйте. Характеристики и ограничения проверяются перед сделкой.</p></div>';
     document.querySelectorAll('.gallery-thumb').forEach(button => button.addEventListener('click', () => {
       document.querySelector('.dialog-image').src = item.photos[Number(button.dataset.photo)];
-      document.querySelector('.dialog-image').alt = 'Фотография из материалов объекта';
+      document.querySelector('.dialog-image').alt = item.photoLabels?.[Number(button.dataset.photo)] || 'Фотография участка';
       document.querySelectorAll('.gallery-thumb').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     }));
     const select = document.querySelector('#lot-select');
@@ -95,16 +96,31 @@
   dialog.addEventListener('close', () => {lastTrigger?.focus();});
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.site-nav');
+  function closeMenu() {
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'Открыть меню');
+    menu.innerHTML = icon('menu');
+  }
   menu.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     menu.innerHTML = icon(open ? 'close' : 'menu');
   });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false');
-    menu.setAttribute('aria-label', 'Открыть меню'); menu.innerHTML = icon('menu');
-  }));
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      closeMenu();
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (nav.classList.contains('open') && !nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
+  });
+  window.matchMedia('(min-width: 801px)').addEventListener('change', event => {
+    if (event.matches) closeMenu();
+  });
   document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
     document.querySelector('#contact-context').textContent = 'По вопросу «' + link.dataset.service + '» позвоните или напишите удобным способом.';
   }));

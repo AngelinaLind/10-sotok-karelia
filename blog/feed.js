@@ -14,7 +14,7 @@
     title.textContent = post.title;
     const read = document.createElement('span');
     read.className = 'preview-arrow';
-    read.textContent = 'Читать статью →';
+    read.textContent = 'Читать статью';
     card.append(meta,title,read);
     target.append(card);
   }

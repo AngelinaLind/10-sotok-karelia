@@ -59,6 +59,18 @@ h3 {font-size:22px; line-height:1.25; font-weight:700}
 .btn-map:hover {background:var(--pine);border-color:var(--pine)}
 .listing-gallery figure {min-width:0}
 .listing-price {font:700 26px/1.3 var(--heading);color:var(--forest);margin:12px 0}
+.land-carousel {position:relative;overflow:hidden;background:var(--ivory);aspect-ratio:3/2;touch-action:pan-y}
+.land-carousel img,.property-media .land-carousel img {display:block;width:100%;height:100%;object-fit:cover;transform:none!important}
+.property-media .land-carousel {height:100%}
+.carousel-controls {position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:4px;padding:3px;background:var(--pine);color:white;border-radius:var(--control)}
+.carousel-controls button {width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:white}
+.carousel-controls button:hover,.carousel-controls button:focus-visible {background:var(--forest)}
+.carousel-controls svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.carousel-count {font:600 13px/1 var(--heading);white-space:nowrap;min-width:36px;text-align:center}
+.listing-carousel {margin:24px 0 32px;border-radius:var(--radius)}
+.dialog-carousel {border-radius:var(--radius) var(--radius) 0 0}
+.dialog-carousel .carousel-controls {top:auto;bottom:10px}
+.dialog-shell .dialog-close {z-index:2}
 .listing-gallery figcaption {font-size:14px;color:var(--muted);padding:4px 0}
 .listing-gallery figure img {display:block}
 .listing-gallery figure:only-child img {max-height:420px;aspect-ratio:auto;object-fit:contain}

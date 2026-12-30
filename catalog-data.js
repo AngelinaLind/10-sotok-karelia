@@ -9,10 +9,11 @@ window.LAND_CATALOG = [
     "area": "15 соток",
     "count": 1,
     "cad": "10:20:0010301:200",
-    "image": "assets/photos/kosalma-1169.webp",
-    "imageAlt": "Вид участка в Косалме с отмеченным контуром",
+    "image": "assets/photos/cover-kosalma.webp",
+    "imageAlt": "Участок в Косалме, 15 соток, 3 000 000 ₽",
     "imageNote": "Контур на исходной схеме",
     "photos": [
+      "assets/photos/cover-kosalma.webp",
       "assets/photos/kosalma-src-10.webp",
       "assets/photos/kosalma-src-9.webp",
       "assets/photos/kosalma-src-8.webp",
@@ -46,7 +47,18 @@ window.LAND_CATALOG = [
       ]
     ],
     "map": "https://yandex.ru/maps/?pt=34.113765,62.025398&z=15&l=map",
-    "price": "3 000 000 ₽"
+    "price": "3 000 000 ₽",
+    "photoLabels": [
+      "Информация об участке",
+      "Фото 1",
+      "Фото 2",
+      "Фото 3",
+      "Фото 4",
+      "Фото 5",
+      "Фото 6",
+      "Фото 7",
+      "Фото 8"
+    ]
   },
   {
     "id": "munozero",
@@ -57,10 +69,11 @@ window.LAND_CATALOG = [
     "area": "22,79 сотки",
     "count": 2,
     "price": "950 000 ₽ за участок",
-    "image": "assets/photos/munozero-3656.webp",
-    "imageAlt": "Вид озера в Мунозере",
+    "image": "assets/photos/cover-munozero.webp",
+    "imageAlt": "Два участка в Мунозере, 22,79 сотки, 950 000 ₽ за участок",
     "imageNote": "Вид озера",
     "photos": [
+      "assets/photos/cover-munozero.webp",
       "assets/photos/munozero-src-18.webp",
       "assets/photos/munozero-src-17.webp",
       "assets/photos/munozero-src-19.webp",
@@ -115,6 +128,7 @@ window.LAND_CATALOG = [
     ],
     "map": "https://yandex.ru/maps/?pt=33.824408,62.250859&z=14&l=map",
     "photoLabels": [
+      "Информация об участке",
       "Вид озера",
       "Вид озера",
       "Берег озера",
@@ -129,8 +143,8 @@ window.LAND_CATALOG = [
     "location": "Кондопога, Карелия",
     "type": "izhs",
     "typeLabel": "ИЖС",
-    "image": "assets/photos/kondopoga-src-4.webp",
-    "imageAlt": "Схема территории участков в Кондопоге",
+    "image": "assets/photos/cover-kondopoga.webp",
+    "imageAlt": "Участки в Кондопоге, 9 участков, От 110 000 ₽",
     "imageNote": "Обзор территории",
     "area": "9 участков",
     "count": 9,
@@ -196,17 +210,10 @@ window.LAND_CATALOG = [
       [
         "Коммуникации",
         "В микрорайоне проложены водопровод, газопровод, электросети, оптика и ливневая канализация. Условия подключения зависят от участка."
-      ],
-      [
-        "Подъезд",
-        "Круглогодичный проезд по улице Хвойной."
-      ],
-      [
-        "Подготовка",
-        "Границы вынесены на местность. Для участков потребуется расчистка и обустройство въезда."
       ]
     ],
     "photos": [
+      "assets/photos/cover-kondopoga.webp",
       "assets/photos/kondopoga-src-4.webp",
       "assets/photos/kondopoga-numbers.webp",
       "assets/photos/kondopoga-src-3.webp",
@@ -217,6 +224,7 @@ window.LAND_CATALOG = [
       "assets/photos/kondopoga-extra-0.webp"
     ],
     "photoLabels": [
+      "Информация об участке",
       "Схема территории",
       "Схема территории и перечень номеров",
       "Схема территории",
@@ -234,8 +242,8 @@ window.LAND_CATALOG = [
     "location": "Ряймяля, Питкярантский округ",
     "type": "izhs",
     "typeLabel": "ИЖС",
-    "image": "assets/photos/ryaymyalya-src-27.webp",
-    "imageAlt": "Аэровид территории у реки с отмеченным контуром",
+    "image": "assets/photos/cover-ryaymyalya.webp",
+    "imageAlt": "Участок в Ряймяля, 19 соток, 950 000 ₽",
     "imageNote": "Контур на исходной схеме",
     "area": "19 соток",
     "count": 1,
@@ -264,13 +272,10 @@ window.LAND_CATALOG = [
       [
         "Рядом",
         "В деревне есть фельдшерский пункт."
-      ],
-      [
-        "Выкуп",
-        "Возможность и стоимость выкупа после строительства зависят от выполнения установленных законом условий."
       ]
     ],
     "photos": [
+      "assets/photos/cover-ryaymyalya.webp",
       "assets/photos/ryaymyalya-src-27.webp",
       "assets/photos/ryaymyalya-src-26.webp",
       "assets/photos/ryaymyalya-src-28.webp",
@@ -279,6 +284,17 @@ window.LAND_CATALOG = [
       "assets/photos/ryaymyalya-src-24.webp",
       "assets/photos/ryaymyalya-src-25.webp",
       "assets/photos/ryaymyalya-src-22.webp"
+    ],
+    "photoLabels": [
+      "Информация об участке",
+      "Фото 1",
+      "Фото 2",
+      "Фото 3",
+      "Фото 4",
+      "Фото 5",
+      "Фото 6",
+      "Фото 7",
+      "Фото 8"
     ]
   },
   {
@@ -287,8 +303,8 @@ window.LAND_CATALOG = [
     "location": "Сыссойла, Карелия",
     "type": "lph",
     "typeLabel": "ЛПХ",
-    "image": "assets/photos/syssoyla-src-30.webp",
-    "imageAlt": "Аэровид территории с отмеченным контуром участка",
+    "image": "assets/photos/cover-syssoyla.webp",
+    "imageAlt": "Участок в Сыссойле, 23,27 сотки, 450 000 ₽",
     "imageNote": "Контур на исходной схеме",
     "area": "23,27 сотки",
     "count": 1,
@@ -302,8 +318,8 @@ window.LAND_CATALOG = [
         "Приусадебный участок ЛПХ"
       ],
       [
-        "Арендная плата",
-        "58 066,81 ₽ в год"
+        "Арендная плата в месяц",
+        "В среднем 4 838,90 ₽"
       ],
       [
         "Окружение",
@@ -311,10 +327,11 @@ window.LAND_CATALOG = [
       ],
       [
         "Электричество",
-        "Условия подключения уточняйте."
+        "Имеется. Условия подключения уточняйте."
       ]
     ],
     "photos": [
+      "assets/photos/cover-syssoyla.webp",
       "assets/photos/syssoyla-src-30.webp",
       "assets/photos/syssoyla-src-31.webp",
       "assets/photos/syssoyla-src-32.webp",
@@ -323,20 +340,30 @@ window.LAND_CATALOG = [
       "assets/photos/syssoyla-src-35.webp",
       "assets/photos/syssoyla-src-29.webp"
     ],
-    "map": "https://yandex.ru/maps/?text=10%3A21%3A0101104%3A144"
+    "map": "https://yandex.ru/maps/?text=10%3A21%3A0101104%3A144",
+    "photoLabels": [
+      "Информация об участке",
+      "Фото 1",
+      "Фото 2",
+      "Фото 3",
+      "Фото 4",
+      "Фото 5",
+      "Фото 6",
+      "Фото 7"
+    ]
   },
   {
     "id": "svyato-686",
     "cad": "10:21:0120701:686",
     "area": "4,25 га",
-    "image": "assets/photos/svyato-686-src-42.webp",
+    "image": "assets/photos/cover-svyato-686.webp",
     "title": "Земля в Святозере",
     "location": "Святозеро, Карелия",
     "type": "agri",
     "typeLabel": "Сельхозземли",
     "count": 1,
     "imageNote": "Контур на исходной схеме",
-    "imageAlt": "Аэровид участка с отмеченным контуром",
+    "imageAlt": "Земля в Святозере, 4,25 га, цена по запросу",
     "description": "Право аренды земли сельскохозяйственного назначения в Святозере.",
     "listing": "https://www.avito.ru/pryazha/zemelnye_uchastki/uchastok_334_ga_snt_dnp_8386557654",
     "facts": [
@@ -346,25 +373,33 @@ window.LAND_CATALOG = [
       ]
     ],
     "photos": [
+      "assets/photos/cover-svyato-686.webp",
       "assets/photos/svyato-686-src-42.webp",
       "assets/photos/svyato-686-src-43.webp",
       "assets/photos/svyato-686-extra-36.webp",
       "assets/photos/svyato-686-extra-37.webp"
     ],
-    "map": "https://yandex.ru/maps/?text=10%3A21%3A0120701%3A686"
+    "map": "https://yandex.ru/maps/?text=10%3A21%3A0120701%3A686",
+    "photoLabels": [
+      "Информация об участке",
+      "Фото 1",
+      "Фото 2",
+      "Фото 3",
+      "Фото 4"
+    ]
   },
   {
     "id": "svyato-627",
     "cad": "10:21:0120702:627",
     "area": "3,34 га",
-    "image": "assets/photos/svyato-627-src-38.webp",
+    "image": "assets/photos/cover-svyato-627.webp",
     "title": "Земля в Святозере",
     "location": "Святозеро, Карелия",
     "type": "agri",
     "typeLabel": "Сельхозземли",
     "count": 1,
     "imageNote": "Контур на исходной схеме",
-    "imageAlt": "Аэровид участка с отмеченным контуром",
+    "imageAlt": "Земля в Святозере, 3,34 га, цена по запросу",
     "description": "Право аренды земли сельскохозяйственного назначения в Святозере.",
     "listing": "https://www.avito.ru/pryazha/zemelnye_uchastki/uchastok_334_ga_snt_dnp_8386557654",
     "facts": [
@@ -374,25 +409,33 @@ window.LAND_CATALOG = [
       ]
     ],
     "photos": [
+      "assets/photos/cover-svyato-627.webp",
       "assets/photos/svyato-627-src-38.webp",
       "assets/photos/svyato-627-src-39.webp",
       "assets/photos/svyato-627-extra-36.webp",
       "assets/photos/svyato-627-extra-37.webp"
     ],
-    "map": "https://yandex.ru/maps/?text=10%3A21%3A0120702%3A627"
+    "map": "https://yandex.ru/maps/?text=10%3A21%3A0120702%3A627",
+    "photoLabels": [
+      "Информация об участке",
+      "Фото 1",
+      "Фото 2",
+      "Фото 3",
+      "Фото 4"
+    ]
   },
   {
     "id": "svyato-170",
     "cad": "10:21:0120703:170",
     "area": "6,7 га",
-    "image": "assets/photos/svyato-170-src-41.webp",
+    "image": "assets/photos/cover-svyato-170.webp",
     "title": "Земля в Святозере",
     "location": "Святозеро, Карелия",
     "type": "agri",
     "typeLabel": "Сельхозземли",
     "count": 1,
     "imageNote": "Контур на исходной схеме",
-    "imageAlt": "Аэровид участка с отмеченным контуром",
+    "imageAlt": "Земля в Святозере, 6,7 га, цена по запросу",
     "description": "Право аренды земли сельскохозяйственного назначения в Святозере.",
     "listing": "https://www.avito.ru/pryazha/zemelnye_uchastki/uchastok_334_ga_snt_dnp_8386557654",
     "facts": [
@@ -402,11 +445,19 @@ window.LAND_CATALOG = [
       ]
     ],
     "photos": [
+      "assets/photos/cover-svyato-170.webp",
       "assets/photos/svyato-170-src-41.webp",
       "assets/photos/svyato-170-src-40.webp",
       "assets/photos/svyato-170-extra-36.webp",
       "assets/photos/svyato-170-extra-37.webp"
     ],
-    "map": "https://yandex.ru/maps/?text=10%3A21%3A0120703%3A170"
+    "map": "https://yandex.ru/maps/?text=10%3A21%3A0120703%3A170",
+    "photoLabels": [
+      "Информация об участке",
+      "Фото 1",
+      "Фото 2",
+      "Фото 3",
+      "Фото 4"
+    ]
   }
 ];

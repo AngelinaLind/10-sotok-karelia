@@ -17,14 +17,12 @@
     ...(item.lots || []).map(lot => lot.name + ' ' + lot.cad)
   ].join(' ')).includes(query);
   function card(item) {
-    const media = item.image
-      ? '<img src="' + escape(item.image) + '" alt="' + escape(item.imageAlt) + '" loading="lazy" width="720" height="480">'
-      : '<div class="map-art" aria-hidden="true"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><defs><pattern id="grid-' + item.id + '" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="400" height="220" fill="url(#grid-' + item.id + ')"/><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M-20 174C60 85 105 165 170 95S300 3 430 55"/><path d="M-20 190C60 101 105 181 170 111S300 19 430 71"/><path d="M-20 206C60 117 105 197 170 127S300 35 430 87"/><path d="M-20 222C60 133 105 213 170 143S300 51 430 103"/></g></svg></div>';
+    const media = window.LandCarousel.render(item);
     return '<article class="property-card"><div class="property-media">' + media +
-      '<span class="property-tag">' + escape(item.typeLabel) + '</span><span class="media-note">' + escape(item.imageNote) + '</span></div>' +
+      '</div>' +
       '<div class="property-body"><p class="property-location">' + icon('pin') + escape(item.location) + '</p>' +
       '<h3><a href="uchastok-' + escape(item.id) + '.html">' + escape(item.title) + '</a></h3><div class="property-meta"><span>' + escape(item.area) + '</span><span>Аренда</span></div>' +
-      '<div class="property-bottom"><span>' + escape(item.price || 'Цена по запросу') + '</span><button type="button" class="card-button" data-id="' + escape(item.id) + '" aria-label="Быстрый просмотр: ' + escape(item.title + ', ' + (item.cad || item.area)) + '">Просмотр ' + icon('arrow') + '</button></div></div></article>';
+      '<div class="property-bottom"><span>' + escape(item.price || 'Цена по запросу') + '</span><button type="button" class="card-button" data-id="' + escape(item.id) + '" aria-label="Быстрый просмотр: ' + escape(item.title + ', ' + (item.cad || item.area)) + '">Просмотр</button></div></div></article>';
   }
   function render() {
     const query = normalize(search.value);
@@ -62,12 +60,9 @@
       lotSelect = '<label class="lot-label" for="lot-select">Выберите участок</label><select id="lot-select"><option value="">Все участки группы</option>' +
         item.lots.map((l,i) => '<option value="' + i + '"' + (selected === l ? ' selected' : '') + '>' + escape(l.name + ' · ' + l.area) + '</option>').join('') + '</select>';
     }
-    const media = item.image ? '<img class="dialog-image" src="' + escape(item.image) + '" alt="' + escape(item.photoLabels?.[0] || item.imageAlt) + '">' : '';
-    const gallery = item.photos ? '<div class="dialog-gallery" aria-label="Фотографии">' + item.photos.map((src,i) =>
-      '<button type="button" class="gallery-thumb" data-photo="' + i + '" aria-label="' + escape(item.photoLabels?.[i] || 'Фотография ' + (i+1)) + '" aria-pressed="' + (i === 0) + '"><img src="' + escape(src) + '" alt="" loading="lazy"></button>'
-    ).join('') + '</div>' : '';
+    const media = window.LandCarousel.render(item, 'dialog-carousel');
     const facts = (item.facts || []).map(([label,value]) => '<div><dt>' + escape(label) + '</dt><dd>' + escape(value) + '</dd></div>').join('');
-    document.querySelector('#dialog-content').innerHTML = media + gallery +
+    document.querySelector('#dialog-content').innerHTML = media +
       '<div class="dialog-copy"><div class="eyebrow">' + escape(item.typeLabel) + '</div><h2 id="dialog-title">' + escape(selected ? selected.name : item.title) + '</h2>' +
       '<p class="property-location">' + icon('pin') + escape(item.location) + '</p><p>' + escape(item.description) + '</p>' +
       lotSelect + '<dl class="detail-facts"><div><dt>Площадь</dt><dd>' + escape(lot.area) + '</dd></div>' +
@@ -75,15 +70,10 @@
       '<div><dt>Стоимость</dt><dd>' + escape(lot.price || item.price || 'По запросу') + '</dd></div>' + facts + '</dl>' +
       (lot.note ? '<p class="detail-note">' + escape(lot.note) + '</p>' : '') +
       '<div class="dialog-actions"><a class="btn btn-primary" href="tel:+79214666621">Позвонить в агентство</a>' +
-      (item.listing ? '<a class="btn btn-secondary" href="' + escape(item.listing) + '" target="_blank" rel="noopener noreferrer">Авито ' + icon('up') + '</a>' : '') +
-      (item.map ? '<a class="btn btn-map" href="' + escape(item.map) + '" target="_blank" rel="noopener noreferrer">' + icon('pin') + ' На карте ' + icon('up') + '</a>' : '') + '</div>' +
-      '<a class="inline-link" href="uchastok-' + escape(item.id) + '.html">Полная карточка ' + icon('arrow') + '</a>' +
+      (item.listing ? '<a class="btn btn-secondary" href="' + escape(item.listing) + '" target="_blank" rel="noopener noreferrer">Авито</a>' : '') +
+      (item.map ? '<a class="btn btn-map" href="' + escape(item.map) + '" target="_blank" rel="noopener noreferrer">На карте</a>' : '') + '</div>' +
+      '<a class="inline-link" href="uchastok-' + escape(item.id) + '.html">Полная карточка</a>' +
       '<p class="dialog-disclaimer">Статус и условия переуступки уточняйте. Характеристики и ограничения проверяются перед сделкой.</p></div>';
-    document.querySelectorAll('.gallery-thumb').forEach(button => button.addEventListener('click', () => {
-      document.querySelector('.dialog-image').src = item.photos[Number(button.dataset.photo)];
-      document.querySelector('.dialog-image').alt = item.photoLabels?.[Number(button.dataset.photo)] || 'Фотография участка';
-      document.querySelectorAll('.gallery-thumb').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    }));
     const select = document.querySelector('#lot-select');
     if (select) select.addEventListener('change', () => {
       const index = select.value;
